@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/4330/4330504.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Game</title>
+</head>
+<body>
+
+      <video autoplay muted loop playsinline class="video-bg">
+        <source src="https://www.pexels.com/download/video/34394618/">
+        Your browser does not support the video tag.
+    </video>
+    
+<a href="Main_menu.html">
+    <button class="back_button">◄</button>
+</a>  
+<div class="main-section">
+<h1>Add New Game</h1>
+<div class="form-container">
+  <div class="form-row">
+    <input id="nameInput" type="text" placeholder="Enter a game name">
+     
+  </div>
+  <div class="form-row">
+    <input id="backgroundInput" type="text" placeholder="Enter background image url">
+   
+  </div>
+    <div class="form-row">
+    <input id="cardInput" type="text" placeholder="Enter card image url(image that has the game name)">
+    
+  </div>
+  <h2>Preview</h2>
+<div class="preview-section">
+    <iframe id="previewFrame"></iframe>
+</div>
+<a href="Main_menu.html">
+  <button class="add-to-menu" onclick='
+const games = JSON.parse(localStorage.getItem("customGames")) || [];
+
+const newGame = {
+    name: document.getElementById("nameInput").value,
+    background: document.getElementById("backgroundInput").value,
+    card: document.getElementById("cardInput").value
+};
+
+games.push(newGame);
+
+localStorage.setItem("customGames", JSON.stringify(games));
+
+document.getElementById("previewFrame").src =
+    "CUSTOM.html?id=" + encodeURIComponent(newGame.name);
+'>
+    Add To Menu
+</button>
+</div>  
+</div>
+<script>
+
+  </script>
+</body>
+<style>
+.video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover; 
+  z-index: -1; 
+}
+.preview-section {
+    width: 600px;
+    height: 500px;
+    overflow: hidden;
+    border: 3px solid black;
+    border-radius: 12px;
+    background: #fff;
+    position: relative;
+}
+
+#previewFrame {
+    width: 1400px;
+    height: 1250px;
+
+    transform: scale(0.45);
+    transform-origin: top left;
+}
+
+body {
+  background-image: url('https://images.unsplash.com/photo-1758843407996-3596058bd71d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+button {
+    
+
+    border: 3px solid #222;
+    border-radius: 12px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.main-section {
+  width: 40vw;
+  min-height: 90vh;
+
+  margin: 0 auto;
+
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.6);
+  border: 4px solid #1a1a1a;
+  border-radius: 8px;
+  box-sizing: border-box;
+  padding: 20px; 
+ 
+}
+
+input {
+  border: 3px solid #222;
+    border-radius: 12px;
+    background-color: transparent;
+
+}
+
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   
+  gap: 15px;
+  margin-top: 20px;      
+}
+
+
+.form-row {
+  display: flex;
+  justify-content: center; 
+  align-items: center;    
+  gap: 10px;
+  width: 100%;            
+}
+.add-to-menu {
+
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+    </style>
+
+<script>
+  const frame = document.getElementById("previewFrame");
+
+function updatePreview() {
+    const name = nameInput.value || "Preview";
+
+    frame.src = `CUSTOM.html?id=${encodeURIComponent(name)}`;
+}
+
+nameInput.addEventListener("input", updatePreview);
+
+updatePreview();
+  </script>
